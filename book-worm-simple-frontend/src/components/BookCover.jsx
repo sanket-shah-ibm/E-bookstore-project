@@ -1,0 +1,4 @@
+const themes={
+ 'The Art of Focus':['#f5ecdf','#222','#d4512f'],'The Art of Learning':['#d93222','#fff','#ffd05f'],'The Path to Success':['#087f8a','#ffe04b','#123b42'],'The Midnight Hour':['#07313b','#efd99c','#0b1920'],'Beneath the Stars':['#3a2c50','#efc4aa','#c2675d'],'The Final Frontier':['#07364e','#f4e7c8','#e5603e'],'Joy of Minimalism':['#ffd21d','#111','#fff0b2'],'The Vanishing House':['#153f3d','#eadab2','#071f20'],'The Lost Kitten':['#f4771f','#ffe05a','#733015']};
+export default function BookCover({book,className=''}){const t=themes[book.title]||['#315b7d','#fff','#f0ad4e'];return <div className={`book-cover ${className}`} style={{'--cover':t[0],'--ink':t[1],'--accent':t[2]}}><div className="cover-title">{book.title}</div><div className="cover-mark">◎</div><div className="cover-author">{book.author}</div></div>}
+

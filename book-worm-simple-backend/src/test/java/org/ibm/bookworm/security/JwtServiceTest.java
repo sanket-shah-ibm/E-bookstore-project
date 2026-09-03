@@ -1,0 +1,1 @@
+package org.ibm.bookworm.security;import org.junit.jupiter.api.Test;import static org.junit.jupiter.api.Assertions.assertEquals;class JwtServiceTest{@Test void createsReadableToken(){JwtService jwt=new JwtService("this-test-secret-is-more-than-thirty-two-characters",60000);assertEquals("demo@bookworm.test",jwt.subject(jwt.issue("demo@bookworm.test")));}}

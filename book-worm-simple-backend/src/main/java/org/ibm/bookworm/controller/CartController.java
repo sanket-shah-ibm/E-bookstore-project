@@ -1,0 +1,8 @@
+package org.ibm.bookworm.controller;import jakarta.validation.Valid;import jakarta.validation.constraints.*;import org.ibm.bookworm.entity.*;import org.ibm.bookworm.service.*;import org.springframework.security.core.Authentication;import org.springframework.web.bind.annotation.*;import java.math.*;import java.util.*;
+@RestController @RequestMapping("/api/cart") public class CartController{
+ record AddRequest(@NotNull UUID bookId,@Min(1)int quantity){}record UpdateRequest(@Min(1)int quantity){}
+ private final CurrentUserService current;private final CartService cart;public CartController(CurrentUserService c,CartService s){current=c;cart=s;}
+ @GetMapping Map<String,Object> get(Authentication a){return summary(current.get(a));}@PostMapping("/items")Map<String,Object> add(Authentication a,@Valid @RequestBody AddRequest r){User u=current.get(a);cart.add(u,r.bookId(),r.quantity());return summary(u);}@PatchMapping("/items/{id}")Map<String,Object> update(Authentication a,@PathVariable UUID id,@Valid @RequestBody UpdateRequest r){User u=current.get(a);cart.update(u,id,r.quantity());return summary(u);}@DeleteMapping("/items/{id}")Map<String,Object> remove(Authentication a,@PathVariable UUID id){User u=current.get(a);cart.remove(u,id);return summary(u);}
+ private Map<String,Object> summary(User u){List<CartItem> items=cart.items(u);BigDecimal subtotal=cart.subtotal(items);BigDecimal tax=subtotal.multiply(new BigDecimal("0.05")).setScale(2,RoundingMode.HALF_UP);return Map.of("items",items.stream().map(i->Map.of("id",i.getId(),"book",i.getBook(),"quantity",i.getQuantity(),"lineTotal",i.getBook().getPrice().multiply(BigDecimal.valueOf(i.getQuantity())))).toList(),"subtotal",subtotal,"tax",tax,"deliveryCharge",BigDecimal.ZERO,"total",subtotal.add(tax));}
+}
+

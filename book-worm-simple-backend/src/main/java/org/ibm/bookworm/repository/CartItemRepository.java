@@ -1,0 +1,1 @@
+package org.ibm.bookworm.repository;import org.ibm.bookworm.entity.CartItem;import org.springframework.data.jpa.repository.JpaRepository;import java.util.*;public interface CartItemRepository extends JpaRepository<CartItem,UUID>{List<CartItem> findByUserId(UUID userId);Optional<CartItem> findByUserIdAndBookId(UUID userId,UUID bookId);void deleteByUserId(UUID userId);}

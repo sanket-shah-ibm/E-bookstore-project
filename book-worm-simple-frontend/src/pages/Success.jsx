@@ -1,0 +1,3 @@
+import { Check } from 'lucide-react';import { Link, Navigate } from 'react-router-dom';import { money } from '../api';
+export default function Success(){const order=JSON.parse(sessionStorage.getItem('bookworm_last_order')||'null');if(!order)return <Navigate to="/orders"/>;return <main className="success-page"><section className="success-panel"><div className="check"><Check/></div><h1>Your purchase of the<br/>following reads is successful</h1><div className="success-items">{order.items.map(item=><article key={item.bookId}><h2>{item.title}</h2><p>by <span className="blue-link">{item.author}</span></p><p>Quantity: {item.quantity}</p><strong>{money(item.unitPrice)}</strong></article>)}</div><Link className="primary" to="/">Continue your Shopping</Link></section></main>}
+
